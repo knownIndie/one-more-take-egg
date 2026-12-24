@@ -16,7 +16,7 @@ function move(s,b,inp,dt,S,o={}){
  if(b.on==='?'){const p=S.find(q=>Math.abs(q.y0-b.y)<4&&b.x>q.x0-9&&b.x<q.x1+9);if(p){b.on=p.id;b.ox=p.x0;b.oy=p.y0}else{b.on=null;b.ground=false}}
  if(b.on){const p=S.find(q=>q.id===b.on),nx=p?b.x+p.x0-b.ox:0;
   if(p&&nx>p.x0-8&&nx<p.x1+8){b.x=nx;b.y=p.y0;b.ox=p.x0;b.oy=p.y0}else{b.on=null;b.ground=false}}
- if(inp.jump)b.buf=12;if(b.ground)b.coy=9;
+ if(inp.jump)b.buf=16;if(b.ground)b.coy=14;
  if(b.buf>0&&b.coy>0&&!o.nojump){b.vy=-(b.boost||jp);b.boosted=b.boost;b.boost=0;b.on=null;b.ground=false;b.coy=b.buf=0;b.lift=s.now;b.cut=false;b.jumps=(b.jumps||0)+1;if(me)s.sfx(b.boosted?'boost':'jump')}
  b.buf--;b.coy--;
  const a=(b.ground?(dir?5300:6100):(dir?4920:3180))*(o.grip||1)*dt;b.vx+=clamp(dir*sp-b.vx,-a,a);if(dir)b.face=dir;
@@ -26,7 +26,7 @@ function move(s,b,inp,dt,S,o={}){
   const left=x0<=q.x0-hw+8?true:x0>=q.x1+hw-8?false:x0<(q.x0+q.x1)/2;b.x=left?q.x0-hw:q.x1+hw;b.wall=left?1:-1;b.hit=q.id;if(left?b.vx>0:b.vx<0)b.vx=0}
  if(o.x0!==undefined)b.x=Math.max(o.x0+16,b.x);if(o.x1!==undefined)b.x=Math.min(o.x1-16,b.x);
  if(!b.on){if(s.now-b.lift>=.05-1e-6&&!inp.a&&!b.cut&&b.vy<0){b.vy=Math.max(-431,b.vy*.52);b.cut=true}
-  const y0=b.y;b.vy=Math.min(o.fall||1010,b.vy+gr*dt);let y=y0+b.vy*dt,hit=null;
+  const y0=b.y;b.vy=Math.min(o.fall||1010,b.vy+gr*(inp.a&&!b.cut&&Math.abs(b.vy)<230?0.45:1)*dt);let y=y0+b.vy*dt,hit=null;
   if(b.vy>=0)for(const p of S)if(y0<=p.y0+2+(p.up||0)&&y>=p.y0&&b.x>p.x0-8&&b.x<p.x1+8&&(!hit||p.y0<hit.y0))hit=p;
   if(b.vy<0)for(const p of S)if(!p.one&&y0-tall>=p.y1-6&&y-tall<p.y1&&b.x>p.x0-hw+2&&b.x<p.x1+hw-2){
    if(b.x<p.x0+4){b.x=p.x0-hw;continue}if(b.x>p.x1-4){b.x=p.x1+hw;continue}y=p.y1+tall;b.vy=0;b.bonk=p.id;b.bonkAt=s.now}
