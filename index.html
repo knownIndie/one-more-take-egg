@@ -27,7 +27,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;display:block;background:#fff}
 <iframe title="The game" allow="fullscreen; autoplay" allowfullscreen></iframe>
 <noscript>The game needs JavaScript.</noscript>
 <script>
-const T=[["original","Original","original.html"],["real-egg","Real egg","looks.html?look=real"],["letters","Letters","letters.html"],["draw","Draw it yourself","draw.html"],["rough","Rough","looks.html?look=rough"],["lights-out","Lights out","looks.html?look=dark"],["pixel","Pixel","looks.html?look=pixel"],["clay","Clay","looks.html?look=clay"],["making","How it’s made","making.html"]],nav=document.querySelector('nav'),f=document.querySelector('iframe');let at=null;
+const T=[["original","Original","original.html"],["real-egg","Real egg","looks.html?look=real"],["letters","Letters","letters.html"],["rough","Rough","looks.html?look=rough"],["lights-out","Lights out","looks.html?look=dark"],["pixel","Pixel","looks.html?look=pixel"],["clay","Clay","looks.html?look=clay"],["making","How it’s made","making.html"]],nav=document.querySelector('nav'),f=document.querySelector('iframe');let at=null;
 for(const[id,n]of T){const a=document.createElement('a');a.href='#'+id;a.textContent=n;nav.append(a)}
 const go=()=>{const id=location.hash.slice(1),i=Math.max(0,T.findIndex(t=>t[0]===id));if(at===i)return;at=i;document.body.classList.remove('play');[...nav.children].forEach((a,k)=>{if(k===i){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});document.title=(i?T[i][1]+' - ':'')+'One More Take, Egg!';
  // replace, so Back moves between tabs instead of inside the frame
