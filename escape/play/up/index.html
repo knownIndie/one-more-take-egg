@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Escape</title>
-<meta name="description" content="You got out of your box. Somebody with a mouse wants you back in. Play it right here, on a phone or a computer.">
+<meta name="description" content="You're a small program, sent in to get rid of a malware. The mouse knows the way, for now. Play it right here, on a phone or a computer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3ee">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Escape">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Escape">
-<meta property="og:description" content="You got out of your box. Somebody with a mouse wants you back in.">
+<meta property="og:description" content="You're a small program, sent in to get rid of a malware. The mouse knows the way, for now.">
 <meta property="og:image" content="https://knownindie.github.io/one-more-take-egg/escape/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/one-more-take-egg/escape/manifest.json">
@@ -59,7 +59,7 @@ canvas { touch-action: none; }
     const wasm = URL.createObjectURL(new Blob(parts, { type: 'application/wasm' }));
     window.CanvasKit = await CanvasKitInit({ locateFile: () => wasm });
     URL.revokeObjectURL(wasm);
-    for (const source of ["/one-more-take-egg/escape/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/one-more-take-egg/escape/_expo/static/js/web/__common-aee10c0a7b09575360de968ef606f7b4.js","/one-more-take-egg/escape/_expo/static/js/web/entry-604919c9d8fa6115ba18f5c04a3d415d.js"]) {
+    for (const source of ["/one-more-take-egg/escape/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/one-more-take-egg/escape/_expo/static/js/web/__common-76bff0213ac2b019eee03f2b6b14ea22.js","/one-more-take-egg/escape/_expo/static/js/web/entry-837a5f4ce8eb719ff582ded70187d2a5.js"]) {
       const script = document.createElement('script');
       // In this order.
       script.async = false;
